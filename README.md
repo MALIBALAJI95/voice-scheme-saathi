@@ -1,16 +1,24 @@
 # Voice Scheme Saathi
 
-- **Theme:** Public infrastructure and civic services.
+> **Live App (HTTPS):** **[https://malibalaji95.github.io/voice-scheme-saathi/](https://malibalaji95.github.io/voice-scheme-saathi/)**
+> *(Installable offline-first PWA · Zero API keys required · Docker-ready on port `8080`)*
+
+**Build for Bharat × Wispr Flow Hackathon — Theme: Public Infrastructure & Civic Services**
+
 - **Problem:** Eligible citizens in India (widows, elderly people, small farmers) lose welfare benefits because applications are rejected over paperwork: mismatched names, missing documents, and dense portals that require reading and typing.
-- **Solution:** Saathi lets citizens speak in Hindi, Kannada, or English. It matches eligible household schemes, fills common application sheets simultaneously by voice, checks real documents offline with OCR for rejection risks before submission, lets users verify only what looks wrong (**Fix this**), and generates printable sheets, a shareable summary, and follow-up reminders.
+- **Solution:** Saathi lets citizens speak in **Hindi (`हिन्दी`)**, **Kannada (`ಕನ್ನಡ`)**, or **English**. It matches eligible Central & State welfare schemes (`Karnataka · KA`, `Maharashtra · MH`, `Tamil Nadu · TN`, `Madhya Pradesh · MP`), fills sectioned application sheets simultaneously by voice with strict field constraints, checks documents offline with local Tesseract OCR to catch rejection risks before applying, lets users fix only what looks wrong (**Fix this**), and produces a printable A4 readiness kit, counter script speaker, shareable summary, and follow-up tracker.
 - **Why voice:** Low-literacy citizens cannot navigate multi-page English forms or keyboards; speaking in their own language is the natural interface.
-- **Important disclaimer:** Saathi **prepares** applications. It does **not** submit them to the government.
+- **Important disclaimer:** Saathi **prepares** applications on your device. It does **not** submit them to the government.
 
 ---
 
 ## Quick Start
 
-### 1. One-Command Docker Start (Zero Keys Required)
+### 1. Live HTTPS Link
+
+Open **[https://malibalaji95.github.io/voice-scheme-saathi/](https://malibalaji95.github.io/voice-scheme-saathi/)** directly in Chrome/Edge or mobile browser (live mic works over HTTPS; **Run demo (Lakshmi, 62)** and system/Wispr Flow keyboard dictation work even with mic denied).
+
+### 2. One-Command Docker Start (Zero Keys Required)
 
 ```bash
 docker compose up --build
@@ -20,7 +28,7 @@ docker compose up --build
 - Healthcheck endpoint: `http://localhost:8080/health` returns `200 ok`.
 - Multi-stage [`Dockerfile`](Dockerfile) builds the static Vite + PWA bundle (with local Tesseract OCR worker/data and self-hosted Devanagari/Kannada fonts) and serves it via `nginx` using [`nginx.conf`](nginx.conf). No `.env` file or API keys are required.
 
-### 2. Local Development (Without Docker)
+### 3. Local Development (Without Docker)
 
 ```bash
 npm install
