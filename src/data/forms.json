@@ -1,0 +1,1096 @@
+[
+  {
+    "scheme_id": "ignwps",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Widow Pension",
+      "hi-IN": "साथी आवेदन पत्र — विधवा पेंशन",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ವಿಧವಾ ಪಿಂಚಣಿ"
+    },
+    "source_url": "https://nsap.nic.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify state citizen-charter sanction SLA days (differs by state social welfare department).",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य में अलग होता है। आवेदन करते समय कार्यालय में पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವಾಗ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Sanction time depends on village/block verification and state pension portal queue.",
+        "hi-IN": "मंज़ूरी में ग्राम पंचायत जांच और राज्य पोर्टल के अनुसार समय लगता है।",
+        "kn-IN": "ಪಂಚಾಯಿತಿ ಪರಿಶೀಲನೆ ಮತ್ತು ರಾಜ್ಯ ಪೋರ್ಟಲ್ ಅನುಮೋದನೆಯ ಮೇಲೆ ಸಮಯ ಅವಲಂಬಿತವಾಗಿರುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Take your acknowledgement receipt to the Gram Panchayat / Block Social Welfare Office or call the State Social Welfare helpline.",
+        "hi-IN": "अपनी रसीद लेकर ग्राम पंचायत या ब्लॉक समाज कल्याण कार्यालय जाएं, या राज्य समाज कल्याण हेल्पलाइन पर पूछें।",
+        "kn-IN": "ನಿಮ್ಮ ಸ್ವೀಕೃತಿ ರಸೀದಿಯೊಂದಿಗೆ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಅಥವಾ ತಾಲ್ಲೂಕು ಸಮಾಜ ಕಲ್ಯಾಣ ಕಚೇರಿಗೆ ಭೇಟಿ ನೀಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Personal Details", "hi-IN": "व्यक्तिगत जानकारी", "kn-IN": "ವೈಯಕ್ತಿಕ ವಿವರ" },
+        "fields": [
+          {
+            "id": "ignwps_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": {
+              "en-IN": "What is your full name as written on your Aadhaar card?",
+              "hi-IN": "आपके आधार कार्ड पर आपका पूरा नाम क्या लिखा है?",
+              "kn-IN": "ನಿಮ್ಮ ಆಧಾರ್ ಕಾರ್ಡ್‌ನಲ್ಲಿರುವ ಪೂರ್ಣ ಹೆಸರು ಏನು?"
+            },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignwps_age",
+            "shared_key": "age",
+            "label": { "en-IN": "Age (years)", "hi-IN": "उम्र (साल)", "kn-IN": "ವಯಸ್ಸು (ವರ್ಷ)" },
+            "voice_question": {
+              "en-IN": "What is your age in years?",
+              "hi-IN": "आपकी उम्र कितने साल है?",
+              "kn-IN": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು ವರ್ಷ?"
+            },
+            "type": "number",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignwps_dob",
+            "shared_key": "dob",
+            "label": { "en-IN": "Date of Birth", "hi-IN": "जन्म तिथि", "kn-IN": "ಹುಟ್ಟಿದ ದಿನಾಂಕ" },
+            "voice_question": {
+              "en-IN": "What is your date of birth, like 15 March 1964?",
+              "hi-IN": "आपकी जन्म तिथि क्या है, जैसे 15 मार्च 1964?",
+              "kn-IN": "ನಿಮ್ಮ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಏನು, ಉದಾಹರಣೆಗೆ 15 ಮಾರ್ಚ್ 1964?"
+            },
+            "type": "date",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignwps_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": {
+              "en-IN": "What is your 10-digit mobile number?",
+              "hi-IN": "आपका 10 अंकों का मोबाइल नंबर क्या है?",
+              "kn-IN": "ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?"
+            },
+            "type": "phone",
+            "required": true
+          },
+          {
+            "id": "ignwps_address",
+            "shared_key": "address",
+            "label": { "en-IN": "Village / Ward Address", "hi-IN": "गाँव / वार्ड का पता", "kn-IN": "ಗ್ರಾಮ / ವಾರ್ಡ್ ವಿಳಾಸ" },
+            "voice_question": {
+              "en-IN": "What is your village, ward, and district address?",
+              "hi-IN": "आपके गाँव, वार्ड और ज़िले का पता क्या है?",
+              "kn-IN": "ನಿಮ್ಮ ಗ್ರಾಮ, ವಾರ್ಡ್ ಮತ್ತು ಜಿಲ್ಲೆಯ ವಿಳಾಸ ಏನು?"
+            },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignwps_state",
+            "shared_key": "state",
+            "label": { "en-IN": "State", "hi-IN": "राज्य", "kn-IN": "ರಾಜ್ಯ" },
+            "voice_question": {
+              "en-IN": "Which state do you live in?",
+              "hi-IN": "आप किस राज्य में रहती हैं?",
+              "kn-IN": "ನೀವು ಯಾವ ರಾಜ್ಯದಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ?"
+            },
+            "type": "choice",
+            "required": true,
+            "choices": [
+              { "value": "Karnataka", "label": { "en-IN": "Karnataka", "hi-IN": "कर्नाटक", "kn-IN": "ಕರ್ನಾಟಕ" } },
+              { "value": "Uttar Pradesh", "label": { "en-IN": "Uttar Pradesh", "hi-IN": "उत्तर प्रदेश", "kn-IN": "ಉತ್ತರ ಪ್ರದೇಶ" } },
+              { "value": "Maharashtra", "label": { "en-IN": "Maharashtra", "hi-IN": "महाराष्ट्र", "kn-IN": "ಮಹಾರಾಷ್ಟ್ರ" } },
+              { "value": "Bihar", "label": { "en-IN": "Bihar", "hi-IN": "बिहार", "kn-IN": "ಬಿಹಾರ" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "family",
+        "title": { "en-IN": "Family & Income", "hi-IN": "परिवार और आय", "kn-IN": "ಕುಟುಂಬ ಮತ್ತು ಆದಾಯ" },
+        "fields": [
+          {
+            "id": "ignwps_income",
+            "shared_key": "annualIncomeInr",
+            "label": { "en-IN": "Yearly Family Income (₹)", "hi-IN": "परिवार की सालाना कमाई (₹)", "kn-IN": "ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ (₹)" },
+            "voice_question": {
+              "en-IN": "About how much does your family earn in one year?",
+              "hi-IN": "आपके परिवार की एक साल की कमाई लगभग कितनी है?",
+              "kn-IN": "ನಿಮ್ಮ ಕುಟುಂಬದ ಒಂದು ವರ್ಷದ ಆದಾಯ ಅಂದಾಜು ಎಷ್ಟು?"
+            },
+            "type": "number",
+            "required": true,
+            "source_doc": "income_certificate"
+          },
+          {
+            "id": "ignwps_widow_cert",
+            "shared_key": "widowCertNumber",
+            "label": { "en-IN": "Death / Widow Certificate No.", "hi-IN": "विधवा / मृत्यु प्रमाण पत्र नंबर", "kn-IN": "ಮರಣ / ವಿಧವಾ ಪ್ರಮಾಣಪತ್ರ ಸಂಖ್ಯೆ" },
+            "voice_question": {
+              "en-IN": "Do you have the husband death certificate number, or scan it?",
+              "hi-IN": "क्या आपके पास मृत्यु प्रमाण पत्र का नंबर है, या इसे स्कैन करें?",
+              "kn-IN": "ಮರಣ ಪ್ರಮಾಣಪತ್ರ ಸಂಖ್ಯೆ ಇದೆಯೇ, ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಮಾಡೋಣವೇ?"
+            },
+            "type": "text",
+            "required": true,
+            "source_doc": "widow_certificate"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank & Aadhaar", "hi-IN": "बैंक और आधार", "kn-IN": "ಬ್ಯಾಂಕ್ ಮತ್ತು ಆಧಾರ್" },
+        "fields": [
+          {
+            "id": "ignwps_aadhaar",
+            "shared_key": "aadhaarNumber",
+            "label": { "en-IN": "Aadhaar Number", "hi-IN": "आधार नंबर", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ" },
+            "voice_question": {
+              "en-IN": "Say your 12-digit Aadhaar number, or tap Scan from my ID.",
+              "hi-IN": "अपना 12 अंकों का आधार नंबर बताएं, या कार्ड स्कैन करें।",
+              "kn-IN": "ನಿಮ್ಮ 12 ಅಂಕಿಯ ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ, ಅಥವಾ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ."
+            },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignwps_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": {
+              "en-IN": "Say your bank account number, or scan your passbook.",
+              "hi-IN": "अपना बैंक खाता नंबर बताएं, या पासबुक स्कैन करें।",
+              "kn-IN": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ, ಅಥವಾ ಪಾಸ್‌ಬುಕ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ."
+            },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          },
+          {
+            "id": "ignwps_ifsc",
+            "shared_key": "bankIfsc",
+            "label": { "en-IN": "Bank IFSC Code", "hi-IN": "बैंक IFSC कोड", "kn-IN": "ಬ್ಯಾಂಕ್ IFSC ಕೋಡ್" },
+            "voice_question": {
+              "en-IN": "What is your bank branch IFSC code?",
+              "hi-IN": "आपकी बैंक शाखा का IFSC कोड क्या है?",
+              "kn-IN": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಯ IFSC ಕೋಡ್ ಏನು?"
+            },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "ignoaps",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Old Age Pension",
+      "hi-IN": "साथी आवेदन पत्र — वृद्धावस्था पेंशन",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ"
+    },
+    "source_url": "https://nsap.nic.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify state citizen-charter sanction days for Old Age Pension.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य में अलग होता है। आवेदन करते समय कार्यालय में पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವಾಗ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Verification happens through Gram Panchayat / Urban Local Body before bank payout starts.",
+        "hi-IN": "बैंक में पैसा शुरू होने से पहले पंचायत या नगर निकाय द्वारा जांच होती है।",
+        "kn-IN": "ಬ್ಯಾಂಕ್ ಪಾವತಿ ಪ್ರಾರಂಭವಾಗುವ ಮೊದಲು ಪಂಚಾಯಿತಿ ಪರಿಶೀಲನೆ ನಡೆಯುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Visit the Block / Tehsil office or CSC with your receipt number to check status.",
+        "hi-IN": "अपनी रसीद लेकर ब्लॉक/तहसील कार्यालय या CSC पर आवेदन की स्थिति देखें।",
+        "kn-IN": "ನಿಮ್ಮ ರಸೀದಿ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ತಾಲ್ಲೂಕು ಕಚೇರಿ ಅಥವಾ CSC ಕೇಂದ್ರದಲ್ಲಿ ವಿಚಾರಿಸಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Personal Details", "hi-IN": "व्यक्तिगत जानकारी", "kn-IN": "ವೈಯಕ್ತಿಕ ವಿವರ" },
+        "fields": [
+          {
+            "id": "ignoaps_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार पर आपका पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್‌ನಲ್ಲಿರುವ ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignoaps_age",
+            "shared_key": "age",
+            "label": { "en-IN": "Age (years)", "hi-IN": "उम्र (साल)", "kn-IN": "ವಯಸ್ಸು (ವರ್ಷ)" },
+            "voice_question": { "en-IN": "What is your age?", "hi-IN": "आपकी उम्र कितनी है?", "kn-IN": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?" },
+            "type": "number",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignoaps_dob",
+            "shared_key": "dob",
+            "label": { "en-IN": "Date of Birth", "hi-IN": "जन्म तिथि", "kn-IN": "ಹುಟ್ಟಿದ ದಿನಾಂಕ" },
+            "voice_question": { "en-IN": "What is your date of birth?", "hi-IN": "आपकी जन्म तिथि क्या है?", "kn-IN": "ನಿಮ್ಮ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಏನು?" },
+            "type": "date",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignoaps_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your mobile number?", "hi-IN": "आपका मोबाइल नंबर क्या है?", "kn-IN": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?" },
+            "type": "phone",
+            "required": true
+          },
+          {
+            "id": "ignoaps_address",
+            "shared_key": "address",
+            "label": { "en-IN": "Address", "hi-IN": "पता", "kn-IN": "ವಿಳಾಸ" },
+            "voice_question": { "en-IN": "What is your home address?", "hi-IN": "आपके घर का पता क्या है?", "kn-IN": "ನಿಮ್ಮ ಮನೆಯ ವಿಳಾಸ ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank & Aadhaar", "hi-IN": "बैंक और आधार", "kn-IN": "ಬ್ಯಾಂಕ್ ಮತ್ತು ಆಧಾರ್" },
+        "fields": [
+          {
+            "id": "ignoaps_aadhaar",
+            "shared_key": "aadhaarNumber",
+            "label": { "en-IN": "Aadhaar Number", "hi-IN": "आधार नंबर", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your Aadhaar number or scan your card.", "hi-IN": "आधार नंबर बताएं या कार्ड स्कैन करें।", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "ignoaps_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number or scan passbook.", "hi-IN": "बैंक खाता नंबर बताएं या पासबुक स्कैन करें।", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಪಾಸ್‌ಬುಕ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "pm_kisan",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — PM-KISAN Farmer Support",
+      "hi-IN": "साथी आवेदन पत्र — पीएम-किसान सम्मान निधि",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಪಿಎಂ-ಕಿಸಾನ್ ರೈತ ನೆರವು"
+    },
+    "source_url": "https://pmkisan.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify PM-KISAN state nodal approval + next 4-monthly installment cycle timing.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य में अलग होता है। आवेदन करते समय कार्यालय में पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವಾಗ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Installments are released every 4 months after state land verification and Aadhaar bank seeding.",
+        "hi-IN": "ज़मीन की जांच और आधार-बैंक लिंकिंग के बाद हर 4 महीने में किस्त आती है।",
+        "kn-IN": "ಭೂ ಪರಿಶೀಲನೆ ಮತ್ತು ಆಧಾರ್-ಬ್ಯಾಂಕ್ ಲಿಂಕ್ ಆದ ನಂತರ ಪ್ರತಿ 4 ತಿಂಗಳಿಗೊಮ್ಮೆ ಕಂತು ಬರುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Check e-KYC and Aadhaar seeding at your Agriculture Office / CSC or call PM-KISAN helpline 155261.",
+        "hi-IN": "कृषि कार्यालय या CSC में e-KYC जांचें या पीएम-किसान हेल्पलाइन 155261 पर कॉल करें।",
+        "kn-IN": "ಕೃಷಿ ಕಚೇರಿ ಅಥವಾ CSC ನಲ್ಲಿ e-KYC ಪರಿಶೀಲಿಸಿ ಅಥವಾ 155261 ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Farmer Details", "hi-IN": "किसान की जानकारी", "kn-IN": "ರೈತರ ವಿವರ" },
+        "fields": [
+          {
+            "id": "pmk_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Farmer Name", "hi-IN": "किसान का पूरा नाम", "kn-IN": "ರೈತರ ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar and land paper?", "hi-IN": "आधार और ज़मीन के कागज़ पर आपका पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್ ಮತ್ತು ಭೂ ದಾಖಲೆಯಲ್ಲಿರುವ ನಿಮ್ಮ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "pmk_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your mobile number for SMS alerts?", "hi-IN": "संदेश पाने के लिए मोबाइल नंबर क्या है?", "kn-IN": "ಸಂದೇಶ ಬರಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?" },
+            "type": "phone",
+            "required": true
+          },
+          {
+            "id": "pmk_state",
+            "shared_key": "state",
+            "label": { "en-IN": "State", "hi-IN": "राज्य", "kn-IN": "ರಾಜ್ಯ" },
+            "voice_question": { "en-IN": "Which state is your farm in?", "hi-IN": "आपकी खेती किस राज्य में है?", "kn-IN": "ನಿಮ್ಮ ಜಮೀನು ಯಾವ ರಾಜ್ಯದಲ್ಲಿದೆ?" },
+            "type": "choice",
+            "required": true,
+            "choices": [
+              { "value": "Karnataka", "label": { "en-IN": "Karnataka", "hi-IN": "कर्नाटक", "kn-IN": "ಕರ್ನಾಟಕ" } },
+              { "value": "Uttar Pradesh", "label": { "en-IN": "Uttar Pradesh", "hi-IN": "उत्तर प्रदेश", "kn-IN": "ಉತ್ತರ ಪ್ರದೇಶ" } },
+              { "value": "Maharashtra", "label": { "en-IN": "Maharashtra", "hi-IN": "महाराष्ट्र", "kn-IN": "ಮಹಾರಾಷ್ಟ್ರ" } },
+              { "value": "Bihar", "label": { "en-IN": "Bihar", "hi-IN": "बिहार", "kn-IN": "ಬಿಹಾರ" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "land",
+        "title": { "en-IN": "Land Details", "hi-IN": "ज़मीन की जानकारी", "kn-IN": "ಭೂಮಿಯ ವಿವರ" },
+        "fields": [
+          {
+            "id": "pmk_land",
+            "shared_key": "landAcres",
+            "label": { "en-IN": "Land Area (Acres)", "hi-IN": "ज़मीन का क्षेत्रफल (एकड़)", "kn-IN": "ಜಮೀನು ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)" },
+            "voice_question": { "en-IN": "How many acres of farmland do you own?", "hi-IN": "आपके पास कितने एकड़ खेती की ज़मीन है?", "kn-IN": "ನಿಮ್ಮ ಬಳಿ ಎಷ್ಟು ಎಕರೆ ಕೃಷಿ ಭೂಮಿ ಇದೆ?" },
+            "type": "number",
+            "required": true,
+            "source_doc": "land_record"
+          },
+          {
+            "id": "pmk_survey",
+            "shared_key": "surveyOrKhataNumber",
+            "label": { "en-IN": "Survey / Khatauni No.", "hi-IN": "खतौनी / सर्वे नंबर", "kn-IN": "ಸರ್ವೆ / ಖಾತಾ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your land survey or khatauni number?", "hi-IN": "आपकी ज़मीन का सर्वे या खतौनी नंबर क्या है?", "kn-IN": "ನಿಮ್ಮ ಭೂಮಿಯ ಸರ್ವೆ ಅಥವಾ ಖಾತಾ ಸಂಖ್ಯೆ ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "land_record"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank & Aadhaar", "hi-IN": "बैंक और आधार", "kn-IN": "ಬ್ಯಾಂಕ್ ಮತ್ತು ಆಧಾರ್" },
+        "fields": [
+          {
+            "id": "pmk_aadhaar",
+            "shared_key": "aadhaarNumber",
+            "label": { "en-IN": "Aadhaar Number", "hi-IN": "आधार नंबर", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your Aadhaar number or scan your card.", "hi-IN": "आधार नंबर बताएं या कार्ड स्कैन करें।", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "pmk_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number or scan passbook.", "hi-IN": "बैंक खाता नंबर बताएं या पासबुक स्कैन करें।", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಪಾಸ್‌ಬುಕ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          },
+          {
+            "id": "pmk_ifsc",
+            "shared_key": "bankIfsc",
+            "label": { "en-IN": "Bank IFSC Code", "hi-IN": "बैंक IFSC कोड", "kn-IN": "ಬ್ಯಾಂಕ್ IFSC ಕೋಡ್" },
+            "voice_question": { "en-IN": "What is your bank IFSC code?", "hi-IN": "बैंक का IFSC कोड क्या है?", "kn-IN": "ಬ್ಯಾಂಕ್ IFSC ಕೋಡ್ ಏನು?" },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "nfsa_ration",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Free Ration (NFSA)",
+      "hi-IN": "साथी आवेदन पत्र — मुफ्त राशन (NFSA)",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಉಚಿತ ಪಡಿತರ (NFSA)"
+    },
+    "source_url": "https://nfsa.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify state Food & Civil Supplies ration card issuance SLA.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य में अलग होता है। आवेदन करते समय कार्यालय में पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವಾಗ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "If you already hold an active ration card, free monthly grain starts at your Fair Price Shop.",
+        "hi-IN": "अगर राशन कार्ड सक्रिय है, तो राशन दुकान से हर महीने मुफ्त अनाज मिलना शुरू होता है।",
+        "kn-IN": "ಸಕ್ರಿಯ ರೇಷನ್ ಕಾರ್ಡ್ ಇದ್ದರೆ ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿಯಲ್ಲಿ ಉಚಿತ ಧಾನ್ಯ ಸಿಗುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Visit the Food & Civil Supplies Office or call helpline 1967 with your application slip.",
+        "hi-IN": "खाद्य एवं रसद विभाग कार्यालय जाएं या टोल-फ्री नंबर 1967 पर पूछें।",
+        "kn-IN": "ಆಹಾರ ಇಲಾಖೆ ಕಚೇರಿಗೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ ಸಹಾಯವಾಣಿ 1967 ಗೆ ಕರೆ ಮಾಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Head of Family", "hi-IN": "परिवार की मुखिया", "kn-IN": "ಕುಟುಂಬ ಮುಖ್ಯಸ್ಥರು" },
+        "fields": [
+          {
+            "id": "nfsa_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name?", "hi-IN": "आपका पूरा नाम क्या है?", "kn-IN": "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "nfsa_address",
+            "shared_key": "address",
+            "label": { "en-IN": "Home Address", "hi-IN": "घर का पता", "kn-IN": "ಮನೆ ವಿಳಾಸ" },
+            "voice_question": { "en-IN": "What is your home address?", "hi-IN": "घर का पता क्या है?", "kn-IN": "ಮನೆ ವಿಳಾಸ ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "ration_card"
+          }
+        ]
+      },
+      {
+        "id": "family",
+        "title": { "en-IN": "Family Members", "hi-IN": "परिवार के सदस्य", "kn-IN": "ಕುಟುಂಬದ ಸದಸ್ಯರು" },
+        "fields": [
+          {
+            "id": "nfsa_size",
+            "shared_key": "householdSize",
+            "label": { "en-IN": "People in House", "hi-IN": "घर में कुल लोग", "kn-IN": "ಮನೆಯಲ್ಲಿರುವ ಸದಸ್ಯರು" },
+            "voice_question": { "en-IN": "How many people live in your home?", "hi-IN": "आपके घर में कुल कितने लोग रहते हैं?", "kn-IN": "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಎಷ್ಟು ಜನರಿದ್ದಾರೆ?" },
+            "type": "number",
+            "required": true
+          },
+          {
+            "id": "nfsa_rc",
+            "shared_key": "rationCardNumber",
+            "label": { "en-IN": "Ration Card Number", "hi-IN": "राशन कार्ड नंबर", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your ration card number or scan it.", "hi-IN": "राशन कार्ड नंबर बताएं या स्कैन करें।", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": false,
+            "sensitive": true,
+            "source_doc": "ration_card"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "nsp_scholarship",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — School Scholarship",
+      "hi-IN": "साथी आवेदन पत्र — छात्रवृत्ति योजना",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಶಾಲಾ ವಿದ್ಯಾರ್ಥಿವೇತನ"
+    },
+    "source_url": "https://scholarships.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify academic-year NSP disbursement window per state & scheme.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य और शैक्षणिक सत्र के अनुसार बदलता है। स्कूल में पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಶಾಲೆಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Disbursed after school verification and district nodal approval.",
+        "hi-IN": "स्कूल और जिला स्तर की जांच के बाद पैसा सीधे खाते में आता है।",
+        "kn-IN": "ಶಾಲೆ ಮತ್ತು ಜಿಲ್ಲಾ ಪರಿಶೀಲನೆಯ ನಂತರ ವಿದ್ಯಾರ್ಥಿವೇತನ ಖಾತೆಗೆ ಬರುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Ask the school headmaster if verification is complete or check NSP helpline 0120-6619540.",
+        "hi-IN": "स्कूल प्रधानाध्यापक से सत्यापन पूछें या NSP हेल्पलाइन 0120-6619540 पर बात करें।",
+        "kn-IN": "ಶಾಲಾ ಮುಖ್ಯೋಪಾಧ್ಯಾಯರನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ NSP ಸಹಾಯವಾಣಿ 0120-6619540 ಗೆ ಕರೆ ಮಾಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "family",
+        "title": { "en-IN": "Student & Parent", "hi-IN": "छात्र और अभिभावक", "kn-IN": "ವಿದ್ಯಾರ್ಥಿ ಮತ್ತು ಪೋಷಕರು" },
+        "fields": [
+          {
+            "id": "nsp_parent",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Parent / Guardian Name", "hi-IN": "अभिभावक का नाम", "kn-IN": "ಪೋಷಕರ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is the parent or guardian full name?", "hi-IN": "अभिभावक का पूरा नाम क्या है?", "kn-IN": "ಪೋಷಕರ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "nsp_students",
+            "shared_key": "studentsCount",
+            "label": { "en-IN": "School-going Children", "hi-IN": "स्कूल जाने वाले बच्चे", "kn-IN": "ಶಾಲೆಗೆ ಹೋಗುವ ಮಕ್ಕಳು" },
+            "voice_question": { "en-IN": "How many children go to school?", "hi-IN": "कितने बच्चे स्कूल जाते हैं?", "kn-IN": "ಎಷ್ಟು ಮಕ್ಕಳು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾರೆ?" },
+            "type": "number",
+            "required": true
+          },
+          {
+            "id": "nsp_school",
+            "shared_key": "schoolName",
+            "label": { "en-IN": "School Name", "hi-IN": "स्कूल का नाम", "kn-IN": "ಶಾಲೆಯ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is the name of the school?", "hi-IN": "स्कूल का नाम क्या है?", "kn-IN": "ಶಾಲೆಯ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "school_bonafide"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank Account", "hi-IN": "बैंक खाता", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ" },
+        "fields": [
+          {
+            "id": "nsp_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say the bank account number for scholarship.", "hi-IN": "छात्रवृत्ति के लिए बैंक खाता नंबर बताएं।", "kn-IN": "ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "ayushman_pmjay",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Ayushman Health Card",
+      "hi-IN": "साथी आवेदन पत्र — आयुष्मान स्वास्थ्य कार्ड",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಆಯುಷ್ಮಾನ್ ಆರೋಗ್ಯ ಕಾರ್ಡ್"
+    },
+    "source_url": "https://pmjay.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify Ayushman card e-KYC approval SLA across states.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर राज्य में अलग होता है। अस्पताल या CSC पर पूछें।",
+        "kn-IN": "ಸಮಯವು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಆಸ್ಪತ್ರೆ ಅಥವಾ CSC ಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Once e-KYC is approved at CSC or Hospital Ayushman Mitra desk, the health card works immediately.",
+        "hi-IN": "अस्पताल आयुष्मान मित्र या CSC से e-KYC मंज़ूर होते ही कार्ड काम करने लगता है।",
+        "kn-IN": "e-KYC ಅನುಮೋದನೆ ಆದ ತಕ್ಷಣ ಆಯುಷ್ಮಾನ್ ಕಾರ್ಡ್ ಬಳಸಬಹುದು."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Visit the Ayushman Mitra desk at a government hospital or call national helpline 14555.",
+        "hi-IN": "सरकारी अस्पताल के आयुष्मान मित्र केंद्र जाएं या हेल्पलाइन 14555 पर कॉल करें।",
+        "kn-IN": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯ ಆಯುಷ್ಮಾನ್ ಮಿತ್ರ ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ 14555 ಗೆ ಕರೆ ಮಾಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Personal Details", "hi-IN": "व्यक्तिगत जानकारी", "kn-IN": "ವೈಯಕ್ತಿಕ ವಿವರ" },
+        "fields": [
+          {
+            "id": "pmjay_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार पर पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "pmjay_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your mobile number?", "hi-IN": "आपका मोबाइल नंबर क्या है?", "kn-IN": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?" },
+            "type": "phone",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "title": { "en-IN": "ID & Ration Card", "hi-IN": "पहचान और राशन कार्ड", "kn-IN": "ಗುರುತು ಮತ್ತು ರೇಷನ್ ಕಾರ್ಡ್" },
+        "fields": [
+          {
+            "id": "pmjay_aadhaar",
+            "shared_key": "aadhaarNumber",
+            "label": { "en-IN": "Aadhaar Number", "hi-IN": "आधार नंबर", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your Aadhaar number or scan your card.", "hi-IN": "आधार नंबर बताएं या कार्ड स्कैन करें।", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "pmjay_rc",
+            "shared_key": "rationCardNumber",
+            "label": { "en-IN": "Ration Card Number", "hi-IN": "राशन कार्ड नंबर", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your ration card number or scan it.", "hi-IN": "राशन कार्ड नंबर बताएं या स्कैन करें।", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಹೇಳಿ ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "ration_card"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "pmuy_ujjwala",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Ujjwala Free Gas",
+      "hi-IN": "साथी आवेदन पत्र — उज्ज्वला मुफ्त गैस",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಉಜ್ವಲ ಉಚಿತ ಗ್ಯಾಸ್"
+    },
+    "source_url": "https://www.pmuy.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on the official application, verify at the portal",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify LPG distributor connection release days by district.",
+      "range_text": {
+        "en-IN": "Timing differs by state. Ask at the office when you apply.",
+        "hi-IN": "समय हर इलाके में अलग होता है। गैस एजेंसी पर पूछें।",
+        "kn-IN": "ಸಮಯವು ಪ್ರದೇಶಕ್ಕೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ. ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿಯಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Distributor checks Aadhaar deduplication and safety inspection before releasing stove & cylinder.",
+        "hi-IN": "गैस एजेंसी आधार और घर की जांच के बाद कनेक्शन देती है।",
+        "kn-IN": "ಏಜೆನ್ಸಿಯು ಆಧಾರ್ ಪರಿಶೀಲಿಸಿದ ನಂತರ ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ನೀಡುತ್ತದೆ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Visit the LPG distributor with your slip or call PMUY helpline 1800-266-6696.",
+        "hi-IN": "अपनी रसीद लेकर गैस एजेंसी जाएं या उज्ज्वला हेल्पलाइन 1800-266-6696 पर कॉल करें।",
+        "kn-IN": "ರಸೀದಿಯೊಂದಿಗೆ ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿಗೆ ಹೋಗಿ ಅಥವಾ 1800-266-6696 ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Applicant Details", "hi-IN": "आवेदक की जानकारी", "kn-IN": "ಅರ್ಜಿದಾರರ ವಿವರ" },
+        "fields": [
+          {
+            "id": "pmuy_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Woman Applicant Name", "hi-IN": "महिला आवेदक का नाम", "kn-IN": "ಮಹಿಳಾ ಅರ್ಜಿದಾರರ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is the woman applicant's full name?", "hi-IN": "महिला आवेदक का पूरा नाम क्या है?", "kn-IN": "ಮಹಿಳಾ ಅರ್ಜಿದಾರರ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "pmuy_address",
+            "shared_key": "address",
+            "label": { "en-IN": "Home Address", "hi-IN": "घर का पता", "kn-IN": "ಮನೆ ವಿಳಾಸ" },
+            "voice_question": { "en-IN": "What is your home address?", "hi-IN": "आपके घर का पता क्या है?", "kn-IN": "ನಿಮ್ಮ ಮನೆಯ ವಿಳಾಸ ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank & Gas Agency", "hi-IN": "बैंक और गैस एजेंसी", "kn-IN": "ಬ್ಯಾಂಕ್ ಮತ್ತು ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ" },
+        "fields": [
+          {
+            "id": "pmuy_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number for gas subsidy.", "hi-IN": "गैस सब्सिडी के लिए बैंक खाता नंबर बताएं।", "kn-IN": "ಗ್ಯಾಸ್ ಸಬ್ಸಿಡಿಗೆ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          },
+          {
+            "id": "pmuy_agency",
+            "shared_key": "lpgConsumerOrAgency",
+            "label": { "en-IN": "Nearest Gas Agency", "hi-IN": "नज़दीकी गैस एजेंसी", "kn-IN": "ಹತ್ತಿರದ ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ" },
+            "voice_question": { "en-IN": "Which gas agency is near your village or town?", "hi-IN": "आपके गाँव या कस्बे के पास कौन सी गैस एजेंसी है?", "kn-IN": "ನಿಮ್ಮ ಹಳ್ಳಿ ಅಥವಾ ಪಟ್ಟಣದ ಹತ್ತಿರ ಯಾವ ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ ಇದೆ?" },
+            "type": "text",
+            "required": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "ka_gruha_lakshmi",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Karnataka Gruha Lakshmi (KA)",
+      "hi-IN": "साथी आवेदन पत्र — कर्नाटक गृह लक्ष्मी (KA)",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಕರ್ನಾಟಕ ಗೃಹ ಲಕ್ಷ್ಮಿ (KA)"
+    },
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on Karnataka Seva Sindhu Gruha Lakshmi intake, verify at counter",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify monthly DBT cycle timing at Seva Sindhu Karnataka.",
+      "range_text": {
+        "en-IN": "Timing differs by district DBT verification cycle. Ask at Grama One / Bapuji Seva Kendra.",
+        "hi-IN": "जिला सत्यापन के अनुसार समय अलग होता है। ग्राम वन केंद्र पर पूछें।",
+        "kn-IN": "ಜಿಲ್ಲಾ ಪರಿಶೀಲನೆಯ ಪ್ರಕಾರ ಸಮಯ ಬದಲಾಗುತ್ತದೆ. ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ."
+      },
+      "wait_note": {
+        "en-IN": "Aadhaar-NPCI bank seeding is required for direct monthly ₹2,000 transfer.",
+        "hi-IN": "₹2,000 मासिक राशि के लिए आधार-बैंक सीडिंग ज़रूरी है।",
+        "kn-IN": "ತಿಂಗಳಿಗೆ ₹2,000 ನೇರ ಜಮೆಗೆ ಆಧಾರ್-ಬ್ಯಾಂಕ್ ಸೀಡಿಂಗ್ ಅಗತ್ಯ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Check Aadhaar seeding at your bank or Grama One desk with your acknowledgment.",
+        "hi-IN": "रसीद के साथ ग्राम वन केंद्र या बैंक में आधार सीडिंग जाँचें।",
+        "kn-IN": "ರಸೀದಿಯೊಂದಿಗೆ ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರ ಅಥವಾ ಬ್ಯಾಂಕಿನಲ್ಲಿ ಆಧಾರ್ ಸೀಡಿಂಗ್ ಪರಿಶೀಲಿಸಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Head Woman Details", "hi-IN": "महिला मुखिया विवरण", "kn-IN": "ಕುಟುಂಬದ ಯಜಮಾನಿ ವಿವರ" },
+        "fields": [
+          {
+            "id": "kagl_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name (on Aadhaar)", "hi-IN": "पूरा नाम (आधार)", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು (ಆಧಾರ್)" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार कार्ड पर आपका पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್‌ನಲ್ಲಿರುವ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "kagl_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your 10-digit mobile number?", "hi-IN": "आपका 10 अंकों का मोबाइल नंबर क्या है?", "kn-IN": "ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?" },
+            "type": "phone",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Ration Card & Bank", "hi-IN": "राशन कार्ड और बैंक", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಮತ್ತು ಬ್ಯಾಂಕ್" },
+        "fields": [
+          {
+            "id": "kagl_rc",
+            "shared_key": "rationCardNumber",
+            "label": { "en-IN": "Ration Card Number", "hi-IN": "राशन कार्ड नंबर", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your Karnataka BPL or APL ration card number.", "hi-IN": "अपना राशन कार्ड नंबर बताएं।", "kn-IN": "ನಿಮ್ಮ ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "ration_card"
+          },
+          {
+            "id": "kagl_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your Aadhaar-seeded bank account number.", "hi-IN": "अपना आधार-लिंक्ड बैंक खाता नंबर बताएं।", "kn-IN": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "mh_ladki_bahin",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — Maharashtra Ladki Bahin (MH)",
+      "hi-IN": "साथी आवेदन पत्र — महाराष्ट्र लाडकी बहिन (MH)",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಮಹಾರಾಷ್ಟ್ರ ಲಾಡ್ಕಿ ಬಹಿಣ್ (MH)"
+    },
+    "source_url": "https://ladakibahin.maharashtra.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on Ladki Bahin portal intake, verify at counter",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify Taluka scrutiny committee cycle.",
+      "range_text": {
+        "en-IN": "Timing differs by Taluka scrutiny schedule. Ask at Maha-e-Seva Kendra.",
+        "hi-IN": "तहसील जांच समिति के अनुसार समय अलग होता है। केंद्र पर पूछें।",
+        "kn-IN": "ತಾಲ್ಲೂಕು ಪರಿಶೀಲನೆ ಅವಧಿಯಂತೆ ಸಮಯ ಬದಲಾಗುತ್ತದೆ."
+      },
+      "wait_note": {
+        "en-IN": "Ensure Aadhaar is seeded to your bank account for monthly ₹1,500 DBT.",
+        "hi-IN": "₹1,500 मासिक राशि के लिए बैंक खाते में आधार सीडिंग जाँच लें।",
+        "kn-IN": "ತಿಂಗಳಿಗೆ ₹1,500 ಪಡೆಯಲು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಿಸಿರಬೇಕು."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Visit Anganwadi / Setu Kendra with your application receipt.",
+        "hi-IN": "रसीद के साथ आंगनवाड़ी या सेतु केंद्र जाएं।",
+        "kn-IN": "ರಸೀದಿಯೊಂದಿಗೆ ಅಂಗನವಾಡಿ ಅಥವಾ ಸೇತು ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Applicant Details", "hi-IN": "आवेदक जानकारी", "kn-IN": "ಅರ್ಜಿದಾರರ ವಿವರ" },
+        "fields": [
+          {
+            "id": "mhlb_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार कार्ड पर पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "mhlb_age",
+            "shared_key": "age",
+            "label": { "en-IN": "Age (21–65)", "hi-IN": "उम्र (21–65)", "kn-IN": "ವಯಸ್ಸು (21–65)" },
+            "voice_question": { "en-IN": "What is your age?", "hi-IN": "आपकी उम्र क्या है?", "kn-IN": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?" },
+            "type": "number",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Income & Bank", "hi-IN": "आय और बैंक", "kn-IN": "ಆದಾಯ ಮತ್ತು ಬ್ಯಾಂಕ್" },
+        "fields": [
+          {
+            "id": "mhlb_income",
+            "shared_key": "annualIncomeInr",
+            "label": { "en-IN": "Family Annual Income", "hi-IN": "परिवार की सालाना आय", "kn-IN": "ವಾರ್ಷಿಕ ಆದಾಯ" },
+            "voice_question": { "en-IN": "What is your yearly family income?", "hi-IN": "परिवार की सालाना आय कितनी है?", "kn-IN": "ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು?" },
+            "type": "number",
+            "required": true
+          },
+          {
+            "id": "mhlb_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number.", "hi-IN": "अपना बैंक खाता नंबर बताएं।", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "tn_magalir_urimai",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — TN Magalir Urimai (TN)",
+      "hi-IN": "साथी आवेदन पत्र — तमिलनाडु मगलिर उरिमाई (TN)",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ತಮಿಳುನಾಡು ಮಗಳಿರ್ ಉರಿಮೈ (TN)"
+    },
+    "source_url": "https://kmut.tn.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on TN KMUT portal intake, verify at counter",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify TN revenue camp approval cycle.",
+      "range_text": {
+        "en-IN": "Timing differs by district camp review. Ask at TN e-Sevai desk.",
+        "hi-IN": "जिला शिविर सत्यापन के अनुसार समय अलग होता है।",
+        "kn-IN": "ಜಿಲ್ಲಾ ಶಿಬಿರದ ಪರಿಶೀಲನೆಗೆ ತಕ್ಕಂತೆ ಸಮಯ ಬದಲಾಗುತ್ತದೆ."
+      },
+      "wait_note": {
+        "en-IN": "Keep your smart ration card and Aadhaar linked bank passbook ready.",
+        "hi-IN": "राशन कार्ड और आधार लिंक्ड पासबुक साथ रखें।",
+        "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಸಿದ್ಧವಿಡಿ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Check status at e-Sevai Maiyam or Tahsildar office.",
+        "hi-IN": "ई-सेवा केंद्र या तहसीलदार कार्यालय में स्थिति जाँचें।",
+        "kn-IN": "ಇ-ಸೇವಾ ಕೇಂದ್ರ ಅಥವಾ ತಹಶೀಲ್ದಾರ್ ಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Applicant Details", "hi-IN": "आवेदक जानकारी", "kn-IN": "ಅರ್ಜಿದಾರರ ವಿವರ" },
+        "fields": [
+          {
+            "id": "tnkm_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार पर पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "tnkm_rc",
+            "shared_key": "rationCardNumber",
+            "label": { "en-IN": "Smart Ration Card Number", "hi-IN": "राशन कार्ड नंबर", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your TN family ration card number.", "hi-IN": "राशन कार्ड नंबर बताएं।", "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "ration_card"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Bank Account", "hi-IN": "बैंक खाता", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ" },
+        "fields": [
+          {
+            "id": "tnkm_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number.", "hi-IN": "बैंक खाता नंबर बताएं।", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scheme_id": "mp_ladli_behna",
+    "sheet_title": {
+      "en-IN": "Saathi Application Sheet — MP Ladli Behna (MP)",
+      "hi-IN": "साथी आवेदन पत्र — मध्य प्रदेश लाड़ली बहना (MP)",
+      "kn-IN": "ಸಾಥಿ ಅರ್ಜಿ ಪತ್ರ — ಮಧ್ಯ ಪ್ರದೇಶ ಲಾಡ್ಲಿ ಬೆಹ್ನಾ (MP)"
+    },
+    "source_url": "https://cmladlibahna.mp.gov.in/",
+    "last_checked_date": "2026-10-15",
+    "model_note": "fields modeled on MP Ladli Behna portal intake, verify at Panchayat desk",
+    "typical_wait": {
+      "min_days": null,
+      "max_days": null,
+      "confidence": "varies",
+      "todo": "TODO: Verify Samagra e-KYC & DBT disbursement schedule.",
+      "range_text": {
+        "en-IN": "Timing differs by Samagra e-KYC & bank DBT verification.",
+        "hi-IN": "समग्र e-KYC और बैंक DBT जांच के अनुसार समय लगता है।",
+        "kn-IN": "e-KYC ಮತ್ತು ಬ್ಯಾಂಕ್ DBT ಪರಿಶೀಲನೆಯಂತೆ ಸಮಯ ಬದಲಾಗುತ್ತದೆ."
+      },
+      "wait_note": {
+        "en-IN": "Ensure your Samagra ID, Aadhaar, and bank DBT status are active.",
+        "hi-IN": "सुनिश्चित करें कि समग्र ID और बैंक खाते में DBT सक्रिय है।",
+        "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿ DBT ಸಕ್ರಿಯವಾಗಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿ."
+      },
+      "what_to_do_if_delayed": {
+        "en-IN": "Check status at Gram Panchayat or cmladlibahna.mp.gov.in.",
+        "hi-IN": "ग्राम पंचायत या cmladlibahna.mp.gov.in पर स्थिति देखें।",
+        "kn-IN": "ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಅಥವಾ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ."
+      }
+    },
+    "sections": [
+      {
+        "id": "personal",
+        "title": { "en-IN": "Personal Details", "hi-IN": "व्यक्तिगत विवरण", "kn-IN": "ವೈಯಕ್ತಿಕ ವಿವರ" },
+        "fields": [
+          {
+            "id": "mplb_name",
+            "shared_key": "fullName",
+            "label": { "en-IN": "Full Name", "hi-IN": "पूरा नाम", "kn-IN": "ಪೂರ್ಣ ಹೆಸರು" },
+            "voice_question": { "en-IN": "What is your full name on Aadhaar?", "hi-IN": "आधार पर आपका पूरा नाम क्या है?", "kn-IN": "ಆಧಾರ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಹೆಸರು ಏನು?" },
+            "type": "text",
+            "required": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "mplb_phone",
+            "shared_key": "phone",
+            "label": { "en-IN": "Mobile Number", "hi-IN": "मोबाइल नंबर", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "What is your mobile number?", "hi-IN": "मोबाइल नंबर बताएं।", "kn-IN": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "phone",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "title": { "en-IN": "Aadhaar & Bank DBT", "hi-IN": "आधार और बैंक DBT", "kn-IN": "ಆಧಾರ್ ಮತ್ತು ಬ್ಯಾಂಕ್" },
+        "fields": [
+          {
+            "id": "mplb_aadhaar",
+            "shared_key": "aadhaarNumber",
+            "label": { "en-IN": "Aadhaar Number", "hi-IN": "आधार नंबर", "kn-IN": "ಆಧಾರ್ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your 12-digit Aadhaar number.", "hi-IN": "अपना 12 अंकों का आधार नंबर बताएं।", "kn-IN": "ನಿಮ್ಮ ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "aadhaar"
+          },
+          {
+            "id": "mplb_bank",
+            "shared_key": "bankAccountNumber",
+            "label": { "en-IN": "Bank Account Number", "hi-IN": "बैंक खाता नंबर", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ" },
+            "voice_question": { "en-IN": "Say your bank account number.", "hi-IN": "बैंक खाता नंबर बताएं।", "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ." },
+            "type": "sensitive",
+            "required": true,
+            "sensitive": true,
+            "source_doc": "bank_passbook"
+          }
+        ]
+      }
+    ]
+  }
+]

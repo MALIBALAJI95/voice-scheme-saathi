@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Voice Scheme Saathi — Civic-Fintech Design System
+   Themes: Sunrise (default), Harvest, Night, High Contrast
+   ============================================================================ */
+
+:root,
+[data-theme="sunrise"] {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-elevated: #fcfbf8;
+  --surface-soft: #f1ece2;
+  --text: #111318;
+  --text-muted: #475569;
+  --accent: #d9480f;
+  --accent-hover: #b83b0a;
+  --accent-text: #ffffff;
+  --accent-soft: #fff1e6;
+  --accent-soft-text: #9c2f06;
+  --civic: #0f5c5c;
+  --civic-indigo: #1e3a8a;
+  --civic-soft: #e6f4f4;
+  --civic-soft-text: #0b4646;
+  --border: #e2dbd0;
+  --border-strong: #c8bfb0;
+  --shadow-card: 0 4px 14px -4px rgba(17, 19, 24, 0.08), 0 1px 3px rgba(17, 19, 24, 0.04);
+  --shadow-float: 0 14px 32px -10px rgba(17, 19, 24, 0.14), 0 2px 6px rgba(17, 19, 24, 0.05);
+  --mesh-a: rgba(217, 72, 15, 0.09);
+  --mesh-b: rgba(15, 92, 92, 0.09);
+  --mesh-c: rgba(30, 58, 138, 0.05);
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --success-text: #14532d;
+  --warn-soft: #fef3c7;
+  --warn-text: #92400e;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --danger-text: #991b1b;
+}
+
+[data-theme="harvest"] {
+  --bg: #f3f6f0;
+  --surface: #ffffff;
+  --surface-elevated: #fafcf8;
+  --surface-soft: #e7efe2;
+  --text: #111913;
+  --text-muted: #3f5243;
+  --accent: #0f5c5c;
+  --accent-hover: #0b4646;
+  --accent-text: #ffffff;
+  --accent-soft: #e6f4f4;
+  --accent-soft-text: #0b4646;
+  --civic: #166534;
+  --civic-indigo: #1e3a8a;
+  --civic-soft: #fef3c7;
+  --civic-soft-text: #78350f;
+  --border: #cddbc5;
+  --border-strong: #adc2a2;
+  --shadow-card: 0 4px 14px -4px rgba(17, 25, 19, 0.07), 0 1px 3px rgba(17, 25, 19, 0.04);
+  --shadow-float: 0 14px 32px -10px rgba(17, 25, 19, 0.12);
+  --mesh-a: rgba(15, 92, 92, 0.1);
+  --mesh-b: rgba(217, 72, 15, 0.07);
+  --mesh-c: rgba(22, 101, 52, 0.06);
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --success-text: #14532d;
+  --warn-soft: #fef08a;
+  --warn-text: #713f12;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --danger-text: #991b1b;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0f1318;
+  --surface: #171d25;
+  --surface-elevated: #1e2631;
+  --surface-soft: #232c38;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-text: #ffffff;
+  --accent-soft: #3a1a08;
+  --accent-soft-text: #fed7aa;
+  --civic: #2dd4bf;
+  --civic-indigo: #60a5fa;
+  --civic-soft: #102a2e;
+  --civic-soft-text: #99f6e4;
+  --border: #2e3846;
+  --border-strong: #475569;
+  --shadow-card: 0 6px 18px -4px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+  --mesh-a: rgba(249, 115, 22, 0.12);
+  --mesh-b: rgba(45, 212, 191, 0.09);
+  --mesh-c: rgba(96, 165, 250, 0.07);
+  --success: #22c55e;
+  --success-soft: #062e18;
+  --success-text: #bbf7d0;
+  --warn-soft: #422006;
+  --warn-text: #fde68a;
+  --danger: #ef4444;
+  --danger-soft: #450a0a;
+  --danger-text: #fecaca;
+}
+
+[data-theme="high_contrast"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-soft: #f4f4f5;
+  --text: #000000;
+  --text-muted: #171717;
+  --accent: #000000;
+  --accent-hover: #262626;
+  --accent-text: #ffffff;
+  --accent-soft: #fef08a;
+  --accent-soft-text: #000000;
+  --civic: #000000;
+  --civic-indigo: #1e3a8a;
+  --civic-soft: #e0f2fe;
+  --civic-soft-text: #000000;
+  --border: #000000;
+  --border-strong: #000000;
+  --shadow-card: 0 0 0 1px #000000;
+  --shadow-float: 0 0 0 2px #000000;
+  --mesh-a: transparent;
+  --mesh-b: transparent;
+  --mesh-c: transparent;
+  --success: #065f46;
+  --success-soft: #d1fae5;
+  --success-text: #000000;
+  --warn-soft: #fef08a;
+  --warn-text: #000000;
+  --danger: #991b1b;
+  --danger-soft: #fee2e2;
+  --danger-text: #000000;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Devanagari", "Noto Sans Kannada", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-text-size="large"] {
+  font-size: 21px;
+}
+
+/* Layered civic-fintech ambient canvas (never a flat wall) */
+.civic-canvas {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62% 48% at 10% 6%, var(--mesh-a), transparent 72%),
+    radial-gradient(56% 52% at 92% 14%, var(--mesh-b), transparent 70%),
+    radial-gradient(48% 42% at 50% 95%, var(--mesh-c), transparent 75%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+button,
+select {
+  min-height: 48px;
+}
+
+/* Tactile press spring everywhere; hover lift only on pointer:fine */
+button:not(:disabled),
+a[href] {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+/* Voice orb concentric pulse & soundwave bars */
+@keyframes saathi-orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.38);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 14px rgba(185, 28, 28, 0);
+  }
+}
+
+.orb-listening {
+  animation: saathi-orb-pulse 1.35s ease-in-out infinite;
+}
+
+@keyframes saathi-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.soundwave-bar {
+  transform-origin: center;
+  animation: saathi-wave-bar 0.75s ease-in-out infinite;
+}
+
+.soundwave-bar:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.soundwave-bar:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.soundwave-bar:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.soundwave-bar:nth-child(5) {
+  animation-delay: 0.18s;
+}
+
+@keyframes field-flash {
+  0% {
+    opacity: 0.8;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.field-just-filled {
+  animation: field-flash 0.65s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .orb-listening,
+  .soundwave-bar,
+  .field-just-filled {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .civic-canvas {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #d6d3d1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 0 12mm 0 !important;
+    padding: 12px !important;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
