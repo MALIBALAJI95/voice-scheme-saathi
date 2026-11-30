@@ -130,7 +130,13 @@ export default function LanguageWelcomeScreen() {
             <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--civic-soft)] text-[var(--civic-soft-text)] border border-[var(--border)] px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Public Civic Assistant</span>
+                <span>
+                  {state.language === 'hi-IN'
+                    ? 'नागरिक सेवा सहायक'
+                    : state.language === 'kn-IN'
+                      ? 'ನಾಗರಿಕ ಸೇವಾ ಸಹಾಯಕ'
+                      : 'Public Civic Assistant'}
+                </span>
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)] mt-1">
                 {t(UI_STRINGS.appName, state.language)}
@@ -224,11 +230,23 @@ export default function LanguageWelcomeScreen() {
           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] px-3 py-1.5">
               <Lock className="w-3.5 h-3.5 text-[var(--civic)]" aria-hidden="true" />
-              <span>Private on your device</span>
+              <span>
+                {state.language === 'hi-IN'
+                  ? 'फ़ोन में सुरक्षित'
+                  : state.language === 'kn-IN'
+                    ? 'ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ'
+                    : 'Private on your device'}
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] px-3 py-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[var(--success)]" aria-hidden="true" />
-              <span>Prepares only · Free counter sheets</span>
+              <span>
+                {state.language === 'hi-IN'
+                  ? 'मुफ़्त आवेदन तैयारी'
+                  : state.language === 'kn-IN'
+                    ? 'ಉಚಿತ ಅರ್ಜಿ ಸಿದ್ಧತೆ'
+                    : 'Prepares only · Free counter sheets'}
+              </span>
             </span>
           </div>
         </motion.div>
@@ -246,7 +264,11 @@ export default function LanguageWelcomeScreen() {
               <span>{t(UI_STRINGS.welcomeSubtitle, state.language)}</span>
             </p>
             <span className="rounded-full bg-[var(--accent-soft)] text-[var(--accent-soft-text)] px-2.5 py-0.5 text-xs font-extrabold tabular-nums">
-              3 Languages
+              {state.language === 'hi-IN'
+                ? '3 भाषाएँ'
+                : state.language === 'kn-IN'
+                  ? '3 ಭಾಷೆಗಳು'
+                  : '3 Languages'}
             </span>
           </div>
 
@@ -290,7 +312,11 @@ export default function LanguageWelcomeScreen() {
               </span>
             </button>
             <p className="text-center text-xs font-semibold text-[var(--text-muted)]">
-              Works offline and even with microphone denied
+              {state.language === 'hi-IN'
+                ? 'ऑफ़लाइन और माइक बंद होने पर भी काम करता है'
+                : state.language === 'kn-IN'
+                  ? 'ಆಫ್‌ಲೈನ್ ಮತ್ತು ಮೈಕ್ ಇಲ್ಲದಿದ್ದರೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ'
+                  : 'Works offline and even with microphone denied'}
             </p>
           </div>
         </motion.div>

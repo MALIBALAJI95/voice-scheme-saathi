@@ -193,13 +193,9 @@ export default function FormsScreen() {
         onEnd: () => {
           setListeningFieldId(null);
           if (!captured.trim()) return;
-          if (isSpelling) {
-            const spelled = parseSpelledLetters(captured);
-            if (spelled) commitFieldValue(field, spelled);
-            setSpellModeFieldId(null);
-            return;
-          }
-          const parsed = parseFormFieldValue(field, captured);
+          const rawCandidate = isSpelling ? parseSpelledLetters(captured) : captured;
+          const parsed = parseFormFieldValue(field, rawCandidate, state.language);
+          setSpellModeFieldId(null);
           if (parsed.value !== null) {
             commitFieldValue(field, parsed.value);
           } else {
@@ -678,12 +674,12 @@ export default function FormsScreen() {
                                     ) as HTMLInputElement
                                   )?.value || ''
                                 : draftVal;
-                              const parsed = parseFormFieldValue(field, valToParse);
+                              const parsed = parseFormFieldValue(field, valToParse, state.language);
                               if (parsed.value !== null) {
                                 commitFieldValue(field, parsed.value);
                                 setTypingFieldId(null);
                               } else {
-                                setFieldError(parsed.error || 'Please check this value');
+                                setFieldError(parsed.error || t(UI_STRINGS.couldNotHear, state.language));
                               }
                             }}
                             className="flex gap-2"
@@ -691,6 +687,15 @@ export default function FormsScreen() {
                             <input
                               name="fieldInput"
                               type={field.type === 'phone' ? 'tel' : 'text'}
+                              inputMode={
+                                field.type === 'phone' ||
+                                field.shared_key === 'aadhaarNumber' ||
+                                field.shared_key === 'bankAccountNumber'
+                                  ? 'numeric'
+                                  : field.type === 'number'
+                                    ? 'decimal'
+                                    : 'text'
+                              }
                               defaultValue={
                                 state.helperMode
                                   ? field.sensitive

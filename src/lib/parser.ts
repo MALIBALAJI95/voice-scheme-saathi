@@ -172,7 +172,8 @@ export function normalizeDigitsAndText(raw: string): string {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-function parseNumericToken(token: string): number | null {
+  // Spoken Hindi/Kannada/English number token map exported for field-level number parsing
+export function parseNumericToken(token: string): number | null {
   const cleaned = token.toLowerCase().trim();
   if (/^\d+(\.\d+)?$/.test(cleaned)) {
     return Number(cleaned);
@@ -217,7 +218,7 @@ function extractAge(text: string): number | undefined {
   return undefined;
 }
 
-function extractLandAcres(text: string): number | undefined {
+export function extractLandAcres(text: string): number | undefined {
   if (/\b(no\s+land|landless|bhoomiheen|zameen\s+nahi|bhoomi\s+illa)\b|जमीन\s+नहीं|ಭೂಮಿ\s+ಇಲ್ಲ/i.test(text)) {
     return 0;
   }
@@ -316,7 +317,7 @@ function extractHouseholdSize(text: string): number | undefined {
   return val !== null && val >= 1 && val <= 20 ? Math.round(val) : undefined;
 }
 
-function extractIncome(text: string): { annualIncomeInr?: number | null; incomeUnknown?: boolean } {
+export function extractIncome(text: string): { annualIncomeInr?: number | null; incomeUnknown?: boolean } {
   if (
     /\b(don'?t\s+know|do\s+not\s+know|not\s+sure|pata\s+nahi|maloom\s+nahi|gottilla|gothilla)\b|पता\s+नहीं|ಗೊತ್ತಿಲ್ಲ/i.test(
       text
@@ -422,11 +423,14 @@ export function extractCleanName(rawTranscript: string): string | undefined {
 
   // Strip trailing Hindi/Kannada copulas if attached at end without space trigger
   candidate = candidate.replace(/\s+(?:hai|hoon|hu|he|ide|ahe)$/i, '').trim();
+  // Reject non-letter/number-heavy junk
+  candidate = candidate.replace(/[0-9]/g, ' ').replace(/\s+/g, ' ').trim();
   const words = candidate.split(/\s+/).filter(Boolean).slice(0, 5);
   if (words.length === 0) return undefined;
 
   const joined = toCleanTitleCase(words.join(' '));
-  return joined.length >= 2 ? joined : undefined;
+  const letterCount = (joined.match(/[\p{L}]/gu) || []).length;
+  return letterCount >= 2 ? joined : undefined;
 }
 
 /**

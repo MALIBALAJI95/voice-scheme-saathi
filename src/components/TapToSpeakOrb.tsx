@@ -193,7 +193,11 @@ export default function TapToSpeakOrb({
               </button>
             </form>
             <p className="text-xs font-semibold text-[var(--text-muted)] px-1">
-              Works with typing or system/keyboard dictation (such as Wispr Flow) directly into this text box.
+              {state.language === 'hi-IN'
+                ? 'टाइपिंग या Wispr Flow / कीबोर्ड डिक्टेशन सीधे इस बॉक्स में काम करता है।'
+                : state.language === 'kn-IN'
+                  ? 'ಟೈಪಿಂಗ್ ಅಥವಾ Wispr Flow / ಕೀಬೋರ್ಡ್ ಧ್ವನಿ ನೇರವಾಗಿ ಈ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.'
+                  : 'Works with typing or system/keyboard dictation (such as Wispr Flow) directly into this text box.'}
             </p>
           </motion.div>
         )}

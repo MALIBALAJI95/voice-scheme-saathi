@@ -47,7 +47,9 @@ export default function SettingsScreen() {
     <section aria-label="Settings" className="flex-1 flex flex-col gap-4 pb-8">
       {/* Language */}
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3">
-        <h2 className="text-lg font-extrabold">Language</h2>
+        <h2 className="text-lg font-extrabold">
+          {state.language === 'hi-IN' ? 'भाषा' : state.language === 'kn-IN' ? 'ಭಾಷೆ' : 'Language'}
+        </h2>
         <div className="grid grid-cols-3 gap-2">
           {NATIVE_LANGUAGE_BUTTONS.map((btn) => (
             <button
@@ -68,7 +70,9 @@ export default function SettingsScreen() {
 
       {/* Theme Picker with Small Previews */}
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3">
-        <h2 className="text-lg font-extrabold">Theme</h2>
+        <h2 className="text-lg font-extrabold">
+          {state.language === 'hi-IN' ? 'रंग और थीम' : state.language === 'kn-IN' ? 'ಥೀಮ್' : 'Theme'}
+        </h2>
         <div className="grid grid-cols-2 gap-2.5">
           {THEME_OPTIONS.map((th) => {
             const active = state.theme === th.id;
@@ -100,14 +104,26 @@ export default function SettingsScreen() {
       {/* Voice Picker & Presets */}
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-extrabold">Saathi Voice</h2>
+          <h2 className="text-lg font-extrabold">
+            {state.language === 'hi-IN'
+              ? 'साथी की आवाज़'
+              : state.language === 'kn-IN'
+                ? 'ಸಾಥಿಯ ಧ್ವನಿ'
+                : 'Saathi Voice'}
+          </h2>
           <button
             type="button"
             onClick={() => previewVoice()}
             className="min-h-[44px] rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-soft-text)] px-3.5 py-1.5 font-bold text-sm inline-flex items-center gap-1.5"
           >
             <Volume2 className="w-4 h-4" aria-hidden="true" />
-            <span>Preview</span>
+            <span>
+              {state.language === 'hi-IN'
+                ? 'सुनकर देखें'
+                : state.language === 'kn-IN'
+                  ? 'ಕೇಳಿ ನೋಡಿ'
+                  : 'Preview'}
+            </span>
           </button>
         </div>
 
@@ -134,7 +150,11 @@ export default function SettingsScreen() {
         {/* Multiple Regional Voice Packs */}
         <div className="space-y-2 pt-2">
           <p className="text-sm font-extrabold uppercase tracking-wider text-[var(--civic)]">
-            Regional &amp; Role Voice Packs (6)
+            {state.language === 'hi-IN'
+              ? 'क्षेत्रीय आवाज़ पैक (6)'
+              : state.language === 'kn-IN'
+                ? 'ಪ್ರಾದೇಶಿಕ ಧ್ವನಿ ಪ್ಯಾಕ್‌ಗಳು (6)'
+                : 'Regional & Role Voice Packs (6)'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {VOICE_PACKS.map((pack) => {

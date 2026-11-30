@@ -183,4 +183,54 @@ describe('Field parsers, shared-field propagation, readiness, and honest totals'
     expect(getFormSchemaForScheme('mp_ladli_behna')).toBeTruthy();
     expect(VOICE_PACKS.length).toBeGreaterThanOrEqual(6);
   });
+
+  it('enforces strict constraints for name, numbers, land acres, and bank/ID details in EN/HI/KN', () => {
+    const ignwps = getFormSchemaForScheme('ignwps')!;
+    const pmKisan = getFormSchemaForScheme('pm_kisan')!;
+    const allFields = [...ignwps.sections, ...pmKisan.sections].flatMap((s) => s.fields);
+
+    const nameField = allFields.find((f) => f.shared_key === 'fullName')!;
+    const ageField = allFields.find((f) => f.shared_key === 'age')!;
+    const landField = allFields.find((f) => f.shared_key === 'landAcres')!;
+    const incomeField = allFields.find((f) => f.shared_key === 'annualIncomeInr')!;
+    const aadhaarField = allFields.find((f) => f.shared_key === 'aadhaarNumber')!;
+    const bankField = allFields.find((f) => f.shared_key === 'bankAccountNumber')!;
+    const ifscField = allFields.find((f) => f.shared_key === 'bankIfsc')!;
+
+    // Name rejects digits-only, accepts clean extracted name
+    expect(parseFormFieldValue(nameField, '12345', 'hi-IN').value).toBeNull();
+    expect(parseFormFieldValue(nameField, '12345', 'hi-IN').error).toContain('नाम');
+    expect(parseFormFieldValue(nameField, 'my full name is kishan patil', 'en-IN').value).toBe(
+      'Kishan Patil'
+    );
+
+    // Number-only validation for age, land acres, and income (spoken words & digits)
+    expect(parseFormFieldValue(ageField, 'not a number', 'kn-IN').value).toBeNull();
+    expect(parseFormFieldValue(ageField, '150', 'en-IN').value).toBeNull();
+    expect(parseFormFieldValue(ageField, '62 years', 'en-IN').value).toBe(62);
+
+    expect(parseFormFieldValue(landField, 'abc', 'en-IN').value).toBeNull();
+    expect(parseFormFieldValue(landField, 'half acre', 'en-IN').value).toBe(0.5);
+    expect(parseFormFieldValue(landField, 'ek acre', 'hi-IN').value).toBe(1);
+    expect(parseFormFieldValue(landField, '2.5', 'kn-IN').value).toBe(2.5);
+
+    expect(parseFormFieldValue(incomeField, 'fifty thousand', 'en-IN').value).toBe(50000);
+    expect(parseFormFieldValue(incomeField, '5000 per month', 'en-IN').value).toBe(60000);
+
+    // Bank & Aadhaar strict digit/format validation (rejects chatter, extracts clean IDs)
+    expect(parseFormFieldValue(bankField, 'bank account', 'en-IN').value).toBeNull();
+    expect(parseFormFieldValue(bankField, '12345', 'en-IN').value).toBeNull();
+    expect(
+      parseFormFieldValue(bankField, 'my bank account is 1234 5678 9012', 'en-IN').value
+    ).toBe('123456789012');
+
+    expect(
+      parseFormFieldValue(aadhaarField, 'aadhaar 4821 9034 4821', 'en-IN').value
+    ).toBe('482190344821');
+    expect(parseFormFieldValue(aadhaarField, '4821', 'kn-IN').value).toBeNull();
+
+    expect(parseFormFieldValue(ifscField, 'my ifsc code is sbin0001234', 'en-IN').value).toBe(
+      'SBIN0001234'
+    );
+  });
 });

@@ -103,7 +103,11 @@ export default function SchemesScreen() {
       {/* Interactive State Switcher to view KA, MH, TN, MP + Central Schemes */}
       <div className="card-elevated rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--civic)]">
-          State Schemes Filter:
+          {state.language === 'hi-IN'
+            ? 'राज्य योजनाएं:'
+            : state.language === 'kn-IN'
+              ? 'ರಾಜ್ಯ ಯೋಜನೆಗಳು:'
+              : 'State Schemes Filter:'}
         </span>
         <div className="flex flex-wrap gap-1.5">
           {STATE_BADGES.map((st) => {
@@ -152,7 +156,12 @@ export default function SchemesScreen() {
             </p>
           </div>
           <span className="self-start sm:self-center rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-sm font-extrabold tabular-nums">
-            {evaluation.confirmedMatches.length} confirmed
+            {evaluation.confirmedMatches.length}{' '}
+            {state.language === 'hi-IN'
+              ? 'पक्की योजनाएं'
+              : state.language === 'kn-IN'
+                ? 'ಖಚಿತ ಯೋಜನೆಗಳು'
+                : 'confirmed'}
           </span>
         </motion.div>
       )}

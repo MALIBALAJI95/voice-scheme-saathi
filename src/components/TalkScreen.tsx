@@ -395,7 +395,13 @@ export default function TalkScreen() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--civic)] inline-flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>State Schemes (KA / MH / TN / MP)</span>
+                  <span>
+                    {state.language === 'hi-IN'
+                      ? 'राज्य योजनाएं (KA / MH / TN / MP)'
+                      : state.language === 'kn-IN'
+                        ? 'ರಾಜ್ಯ ಯೋಜನೆಗಳು (KA / MH / TN / MP)'
+                        : 'State Schemes (KA / MH / TN / MP)'}
+                  </span>
                 </span>
                 <button
                   type="button"
@@ -403,7 +409,13 @@ export default function TalkScreen() {
                   className="min-h-[36px] rounded-full bg-[var(--civic-soft)] text-[var(--civic-soft-text)] px-3 py-1 text-xs font-extrabold inline-flex items-center gap-1.5"
                 >
                   <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Voice: {activePackLabel}</span>
+                  <span>
+                    {state.language === 'hi-IN'
+                      ? `आवाज़: ${activePackLabel}`
+                      : state.language === 'kn-IN'
+                        ? `ಧ್ವನಿ: ${activePackLabel}`
+                        : `Voice: ${activePackLabel}`}
+                  </span>
                 </button>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -442,7 +454,11 @@ export default function TalkScreen() {
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
                 <div>
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--civic)]">
-                    Household Snapshot
+                    {state.language === 'hi-IN'
+                      ? 'परिवार विवरण'
+                      : state.language === 'kn-IN'
+                        ? 'ಕುಟುಂಬದ ವಿವರ'
+                        : 'Household Snapshot'}
                   </p>
                   <h2 className="text-xl font-extrabold text-[var(--text)]">
                     {t(UI_STRINGS.didIUnderstand, state.language)}

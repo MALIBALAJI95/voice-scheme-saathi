@@ -201,7 +201,17 @@ export default function TakeWithMeScreen() {
             onClick={() => setShowCopyPreview((v) => !v)}
             className="min-h-[40px] rounded-xl bg-[var(--surface-soft)] px-3 py-1.5 text-sm font-bold"
           >
-            {showCopyPreview ? 'Hide preview' : 'Preview message'}
+            {showCopyPreview
+              ? state.language === 'hi-IN'
+                ? 'संदेश छुपाएं'
+                : state.language === 'kn-IN'
+                  ? 'ಪೂರ್ವವೀಕ್ಷಣೆ ಮರೆಮಾಡಿ'
+                  : 'Hide preview'
+              : state.language === 'hi-IN'
+                ? 'संदेश देखें'
+                : state.language === 'kn-IN'
+                  ? 'ಸಂದೇಶ ನೋಡಿ'
+                  : 'Preview message'}
           </button>
         </div>
 
@@ -235,7 +245,13 @@ export default function TakeWithMeScreen() {
             className="min-h-[54px] rounded-2xl bg-[var(--surface-soft)] border border-[var(--border)] px-4 py-2.5 font-bold text-base inline-flex items-center justify-center gap-2"
           >
             <Copy className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Copy</span>
+            <span>
+              {state.language === 'hi-IN'
+                ? 'कॉपी करें'
+                : state.language === 'kn-IN'
+                  ? 'ಕಾಪಿ ಮಾಡಿ'
+                  : 'Copy'}
+            </span>
           </button>
         </div>
 
@@ -434,7 +450,13 @@ export default function TakeWithMeScreen() {
           ) : (
             <>
               <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>All required docs ready</span>
+              <span>
+                {state.language === 'hi-IN'
+                  ? 'सभी ज़रूरी कागज़ तैयार'
+                  : state.language === 'kn-IN'
+                    ? 'ಎಲ್ಲಾ ಅಗತ್ಯ ದಾಖಲೆಗಳು ಸಿದ್ಧ'
+                    : 'All required docs ready'}
+              </span>
             </>
           )}
         </span>

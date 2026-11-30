@@ -13,7 +13,13 @@ import type {
 } from '../types';
 import { checkDocumentsAgainstSchemes } from './matching';
 import { maskIdNumber } from './masking';
-import { extractCleanName, normalizeDigitsAndText } from './parser';
+import {
+  extractCleanName,
+  extractIncome,
+  extractLandAcres,
+  normalizeDigitsAndText,
+  parseNumericToken
+} from './parser';
 
 export const SCHEME_FORMS: SchemeFormSchema[] = rawForms as SchemeFormSchema[];
 
@@ -165,31 +171,171 @@ export function parseSpelledLetters(raw: string): string {
     .join(' ');
 }
 
+function fieldErr(lang: LanguageCode, en: string, hi: string, kn: string): string {
+  return lang === 'hi-IN' ? hi : lang === 'kn-IN' ? kn : en;
+}
+
+function extractAnyNumericValue(text: string): number | null {
+  const digitMatch = text.match(/-?\d+(?:\.\d+)?/);
+  if (digitMatch) return Number(digitMatch[0]);
+  for (const token of text.split(/\s+/)) {
+    const parsed = parseNumericToken(token);
+    if (parsed !== null) return parsed;
+  }
+  return null;
+}
+
 /**
- * Parse a spoken/typed answer for any specific form field into a CommonProfile patch.
+ * Parse and strictly validate a spoken/typed answer for any form field into a CommonProfile value.
  */
 export function parseFormFieldValue(
   field: FormFieldDef,
-  rawInput: string
+  rawInput: string,
+  lang: LanguageCode = 'en-IN'
 ): { value: string | number | null; error?: string } {
   const text = normalizeDigitsAndText(rawInput);
-  if (!text) return { value: null, error: 'Empty input' };
+  if (!text) {
+    return {
+      value: null,
+      error: fieldErr(
+        lang,
+        'Please say or enter a value',
+        'कृपया सही जानकारी बोलें या लिखें',
+        'ದಯವಿಟ್ಟು ಮಾಹಿತಿಯನ್ನು ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ'
+      )
+    };
+  }
 
   if (field.type === 'number') {
-    const m = text.match(/\d+(?:\.\d+)?/);
-    if (!m) return { value: null, error: 'Please say or type a number' };
-    return { value: Number(m[0]) };
+    if (field.shared_key === 'landAcres') {
+      const land = extractLandAcres(text);
+      const rawNum = land !== undefined ? land : extractAnyNumericValue(text);
+      if (rawNum === null || Number.isNaN(rawNum) || rawNum < 0 || rawNum > 200) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Enter farmland in acres using a number (e.g. 1.5)',
+            'कृपया ज़मीन एकड़ में संख्या लिखें या बोलें (जैसे 1.5)',
+            'ದಯವಿಟ್ಟು ಭೂಮಿಯನ್ನು ಎಕರೆ ಸಂಖ್ಯೆಯಲ್ಲಿ ಹೇಳಿ (ಉದಾ: 1.5)'
+          )
+        };
+      }
+      return { value: Number(rawNum.toFixed(2)) };
+    }
+
+    if (field.shared_key === 'annualIncomeInr') {
+      const inc = extractIncome(text);
+      if (inc.annualIncomeInr !== undefined && inc.annualIncomeInr !== null) {
+        return { value: inc.annualIncomeInr };
+      }
+      const rawNum = extractAnyNumericValue(text);
+      if (rawNum === null || Number.isNaN(rawNum) || rawNum < 0 || rawNum > 10000000) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Please say or enter a valid yearly income number',
+            'कृपया सालाना आय केवल संख्या में बताएं (जैसे 48000)',
+            'ದಯವಿಟ್ಟು ವಾರ್ಷಿಕ ಆದಾಯವನ್ನು ಸಂಖ್ಯೆಯಲ್ಲಿ ಹೇಳಿ (ಉದಾ: 48000)'
+          )
+        };
+      }
+      return { value: Math.round(rawNum) };
+    }
+
+    const numVal = extractAnyNumericValue(text);
+    if (numVal === null || Number.isNaN(numVal)) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Please enter a number only',
+          'कृपया केवल संख्या बोलें या लिखें',
+          'ದಯವಿಟ್ಟು ಸಂಖ್ಯೆಯನ್ನು ಮಾತ್ರ ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ'
+        )
+      };
+    }
+
+    if (field.shared_key === 'age') {
+      const rounded = Math.round(numVal);
+      if (rounded < 1 || rounded > 115) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Age must be between 1 and 115',
+            'उम्र 1 से 115 के बीच होनी चाहिए',
+            'ವಯಸ್ಸು 1 ರಿಂದ 115 ರ ಒಳಗಿರಬೇಕು'
+          )
+        };
+      }
+      return { value: rounded };
+    }
+
+    if (
+      field.shared_key === 'householdSize' ||
+      field.shared_key === 'studentsCount' ||
+      field.shared_key === 'childrenCount'
+    ) {
+      const rounded = Math.round(numVal);
+      if (rounded < 0 || rounded > 25) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Please enter a valid family count (0–25)',
+            'कृपया सही संख्या लिखें (0–25)',
+            'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ (0–25)'
+          )
+        };
+      }
+      return { value: rounded };
+    }
+
+    if (numVal < 0) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Number cannot be negative',
+          'संख्या 0 से कम नहीं हो सकती',
+          'ಸಂಖ್ಯೆ ಶೂನ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬಾರದು'
+        )
+      };
+    }
+    return { value: numVal };
   }
 
   if (field.type === 'date') {
     const parsed = parseDateInput(text);
-    if (!parsed) return { value: null, error: 'Please say day, month and year (e.g., 15 March 1962)' };
+    if (!parsed) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Please say day, month and year (e.g., 15 March 1962)',
+          'कृपया दिन, महीना और साल बताएं (जैसे 15 मार्च 1962)',
+          'ದಯವಿಟ್ಟು ದಿನ, ತಿಂಗಳು ಮತ್ತು ವರ್ಷ ಹೇಳಿ (ಉದಾ: 15 ಮಾರ್ಚ್ 1962)'
+        )
+      };
+    }
     return { value: parsed };
   }
 
   if (field.type === 'phone') {
     const phone = parsePhoneInput(text);
-    if (!phone) return { value: null, error: 'Please enter a 10-digit mobile number' };
+    if (!phone || !/^[6-9]\d{9}$/.test(phone)) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Please enter a valid 10-digit mobile number',
+          'कृपया 10 अंकों का सही मोबाइल नंबर डालें',
+          'ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನೀಡಿ'
+        )
+      };
+    }
     return { value: phone };
   }
 
@@ -198,16 +344,67 @@ export function parseFormFieldValue(
     if (field.shared_key === 'aadhaarNumber') {
       const digits = compact.replace(/\D/g, '');
       if (digits.length !== 12) {
-        return { value: null, error: 'Aadhaar needs 12 digits (or scan your ID card)' };
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Aadhaar needs 12 digits (or scan your ID card)',
+            'आधार के 12 अंक ज़रूरी हैं (या कार्ड स्कैन करें)',
+            'ಆಧಾರ್ ಸಂಖ್ಯೆ 12 ಅಂಕಿಗಳಿರಬೇಕು (ಅಥವಾ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ)'
+          )
+        };
+      }
+      return { value: digits };
+    }
+    if (field.shared_key === 'bankAccountNumber') {
+      const digits = compact.replace(/\D/g, '');
+      if (digits.length < 9 || digits.length > 18) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Bank account needs 9 to 18 digits (or scan passbook)',
+            'बैंक खाता नंबर 9 से 18 अंकों का होना चाहिए',
+            'ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ 9 ರಿಂದ 18 ಅಂಕಿಗಳಿರಬೇಕು'
+          )
+        };
       }
       return { value: digits };
     }
     if (field.shared_key === 'bankIfsc') {
-      const upper = compact.toUpperCase();
-      if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(upper)) {
-        return { value: null, error: 'IFSC looks like SBIN0001234 (11 characters)' };
+      const upperSpaced = text.toUpperCase();
+      const ifscMatch = upperSpaced.match(/\b([A-Z]{4}0[A-Z0-9]{6})\b/) ||
+        compact.toUpperCase().match(/([A-Z]{4}0[A-Z0-9]{6})/);
+      if (!ifscMatch) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'IFSC looks like SBIN0001234 (11 characters)',
+            'IFSC कोड 11 अक्षर का होता है, जैसे SBIN0001234',
+            'IFSC ಕೋಡ್ 11 ಅಕ್ಷರಗಳಿರಬೇಕು (ಉದಾ: SBIN0001234)'
+          )
+        };
       }
-      return { value: upper };
+      return { value: ifscMatch[1] };
+    }
+    if (field.shared_key === 'rationCardNumber') {
+      const stripped = text
+        .replace(/^(?:my\s+)?(?:smart\s+)?ration\s*card\s*(?:number|no\.?)?\s*(?:is|:)?\s*/i, '')
+        .replace(/\s+/g, '')
+        .toUpperCase();
+      if (stripped.length < 4 || stripped.length > 22 || !/\d/.test(stripped)) {
+        return {
+          value: null,
+          error: fieldErr(
+            lang,
+            'Ration card number must include letters/digits (at least 4 characters)',
+            'राशन कार्ड नंबर कम से कम 4 अक्षर/अंक का होना चाहिए',
+            'ರೇಷನ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಕನಿಷ್ಠ 4 ಅಕ್ಷರ/ಅಂಕಿ ಹೊಂದಿರಬೇಕು'
+          )
+        };
+      }
+      return { value: stripped };
     }
     return { value: compact };
   }
@@ -218,21 +415,69 @@ export function parseFormFieldValue(
       (c) =>
         c.value.toLowerCase() === lower ||
         lower.includes(c.value.toLowerCase()) ||
-        Object.values(c.label).some((lbl) => lbl.toLowerCase() === lower)
+        Object.values(c.label).some(
+          (lbl) => lbl.toLowerCase() === lower || lower.includes(lbl.toLowerCase())
+        )
     );
-    return { value: matched ? matched.value : text };
+    if (matched) return { value: matched.value };
+    return {
+      value: null,
+      error: fieldErr(
+        lang,
+        'Please pick or say one of the listed options',
+        'कृपया दिए गए विकल्पों में से एक चुनें या बोलें',
+        'ದಯವಿಟ್ಟು ನೀಡಿರುವ ಆಯ್ಕೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ ಅಥವಾ ಹೇಳಿ'
+      )
+    };
   }
 
   if (field.shared_key === 'fullName') {
     const extracted = extractCleanName(text);
     if (extracted) return { value: extracted };
-    const cleanBare = text.replace(/[,.;।?!]+$/g, '').trim();
-    if (!cleanBare) return { value: null, error: 'Please say or type your name' };
+    const cleanBare = text
+      .replace(/[,.;।?!]+$/g, '')
+      .replace(/[0-9]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const letterCount = (cleanBare.match(/[\p{L}]/gu) || []).length;
+    if (!cleanBare || letterCount < 2) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Please say or write a valid name (letters only)',
+          'कृपया केवल अक्षरों में सही नाम बोलें या लिखें',
+          'ದಯವಿಟ್ಟು ಅಕ್ಷರಗಳಲ್ಲಿ ಸರಿಯಾದ ಹೆಸರನ್ನು ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ'
+        )
+      };
+    }
     const titled = cleanBare
       .split(/\s+/)
+      .slice(0, 5)
       .map((w) => (/^[a-zA-Z][a-zA-Z'.-]*$/.test(w) ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w))
       .join(' ');
     return { value: titled };
+  }
+
+  if (field.shared_key === 'address') {
+    const cleanedAddr = text
+      .replace(
+        /^(?:my\s+(?:home\s+)?address\s+is|address\s+is|i\s+live\s+(?:in|at)|mera\s+(?:ghar\s+ka\s+)?pata\s+(?:hai)?|nanna\s+(?:mane\s+)?vilasa)\s+/i,
+        ''
+      )
+      .trim();
+    if (cleanedAddr.length < 3) {
+      return {
+        value: null,
+        error: fieldErr(
+          lang,
+          'Please enter a complete village, ward, or town address',
+          'कृपया गाँव, वार्ड या शहर का पूरा पता बताएं',
+          'ದಯವಿಟ್ಟು ಗ್ರಾಮ, ವಾರ್ಡ್ ಅಥವಾ ಪಟ್ಟಣದ ವಿಳಾಸವನ್ನು ನೀಡಿ'
+        )
+      };
+    }
+    return { value: cleanedAddr };
   }
 
   return { value: text };
