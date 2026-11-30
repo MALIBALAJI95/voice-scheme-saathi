@@ -98,10 +98,14 @@ export async function runLocalDocumentOCR(
   onProgress?: (pct: number, status: string) => void
 ): Promise<OCRParseResult> {
   let latestStatus = 'Starting OCR engine';
+  const baseUrl =
+    (typeof import.meta !== 'undefined' &&
+      (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL) ||
+    '/';
   const worker = await createWorker('eng', OEM.LSTM_ONLY, {
-    workerPath: '/tesseract/worker.min.js',
-    corePath: '/tesseract',
-    langPath: '/tessdata',
+    workerPath: `${baseUrl}tesseract/worker.min.js`,
+    corePath: `${baseUrl}tesseract`,
+    langPath: `${baseUrl}tessdata`,
     workerBlobURL: false,
     logger: (msg) => {
       if (msg.status) {
