@@ -5,7 +5,8 @@ import { UI_STRINGS, t } from '../i18n/strings';
 import {
   hasSpeechRecognitionSupport,
   speakText,
-  startTapRecognition
+  startTapRecognition,
+  stopSpeaking
 } from '../lib/adapters/speech';
 import { playSoftCue } from '../lib/soundCues';
 import { useAppStore } from '../state/store';
@@ -51,6 +52,7 @@ export default function TapToSpeakOrb({
       return;
     }
 
+    stopSpeaking();
     playSoftCue('listen', state.soundCues);
     let captured = '';
     let capturedConf = 0.85;

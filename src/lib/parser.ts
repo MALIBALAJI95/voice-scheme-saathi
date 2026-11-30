@@ -390,7 +390,8 @@ export function extractCleanName(rawTranscript: string): string | undefined {
   if (!text) return undefined;
 
   const introPatterns = [
-    /(?:my\s+full\s+name\s+is|my\s+name\s+is|full\s+name\s+is|name\s+is|i\s+am\s+called)\s+(.+)/i,
+    /(?:say\s+the\s+letters\s+of\s+)?(?:my\s+full\s+name\s+(?:is\s+)?|my\s+name\s+(?:is\s+)?|full\s+name\s+(?:is\s+|one\s+by\s+one\s+)?|name\s+is\s+|i\s+am\s+called\s+)(.+)/i,
+    /(?:one\s+by\s+one\s+)(.+)/i,
     /(?:mera\s+(?:poora\s+)?naam|मेरा\s+(?:पूरा\s+)?नाम|मेरा\s+नाम)\s*(?:hai|है|:)?\s+(.+)/i,
     /(?:nanna\s+(?:poorna\s+)?hesaru|ನನ್ನ\s+(?:ಪೂರ್ಣ\s+)?ಹೆಸರು)\s+(.+)/i
   ];
@@ -404,6 +405,12 @@ export function extractCleanName(rawTranscript: string): string | undefined {
     }
   }
   if (!candidate) return undefined;
+
+  // Strip any lingering prompt echo prefixes (e.g. "one by one Kishan Patil")
+  candidate = candidate
+    .replace(/^(?:say\s+the\s+letters\s+of|full\s+name|one\s+by\s+one|is)\b[:\s]*/gi, '')
+    .replace(/^(?:one\s+by\s+one|is)\b[:\s]*/gi, '')
+    .trim();
 
   // Truncate at punctuation, digits, or spoken clause boundaries
   const stopRe =

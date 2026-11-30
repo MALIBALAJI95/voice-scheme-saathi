@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getFormSchemaForScheme, parseFormFieldValue } from '../formParsers';
+import { getFormSchemaForScheme, parseFormFieldValue, parseSpelledLetters } from '../formParsers';
 import {
   applyFieldSpecificAnswer,
   extractCleanName,
@@ -162,5 +162,9 @@ describe('Multilingual rule-based profile parser (11 utterances)', () => {
     expect(
       parseFormFieldValue(nameField, 'my name is lakshmi devi and I live in Hosakote').value
     ).toBe('Lakshmi Devi');
+    expect(
+      parseFormFieldValue(nameField, 'full name one by one Kishan Patil').value
+    ).toBe('Kishan Patil');
+    expect(parseSpelledLetters('full name one by one Kishan Patil')).toBe('Kishan Patil');
   });
 });

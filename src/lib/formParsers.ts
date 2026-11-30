@@ -147,14 +147,22 @@ export function parsePhoneInput(raw: string): string | null {
 }
 
 export function parseSpelledLetters(raw: string): string {
-  const cleaned = normalizeDigitsAndText(raw).replace(/[^a-zA-Z\s]/g, ' ').trim();
+  const withoutPromptEcho = normalizeDigitsAndText(raw)
+    .replace(
+      /\b(?:say\s+the\s+letters\s+of|full\s+name|home\s+address|one\s+by\s+one|my\s+full\s+name\s+is|my\s+name\s+is)\b/gi,
+      ' '
+    )
+    .trim();
+  const cleaned = withoutPromptEcho.replace(/[^a-zA-Z\s]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!cleaned) return '';
   const tokens = cleaned.split(/\s+/);
-  // If user spoke single letters ("L A K S H M I"), join without spaces; otherwise keep title-cased
+  // If user spoke single letters ("L A K S H M I"), join without spaces; otherwise clean title case
   if (tokens.every((t) => t.length === 1)) {
     return tokens.join('').toUpperCase();
   }
-  return cleaned;
+  return tokens
+    .map((w) => (/^[a-zA-Z][a-zA-Z'.-]*$/.test(w) ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w))
+    .join(' ');
 }
 
 /**

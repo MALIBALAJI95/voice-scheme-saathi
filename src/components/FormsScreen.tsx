@@ -18,7 +18,8 @@ import { UI_STRINGS, t } from '../i18n/strings';
 import {
   hasSpeechRecognitionSupport,
   speakText,
-  startTapRecognition
+  startTapRecognition,
+  stopSpeaking
 } from '../lib/adapters/speech';
 import {
   formatFieldDisplayValue,
@@ -118,7 +119,8 @@ export default function FormsScreen() {
         language: state.language,
         muted: state.muted,
         voiceName: state.voiceName,
-        preset: state.voicePreset
+        preset: state.voicePreset,
+        voicePack: state.voicePack
       });
     }
   }
@@ -133,6 +135,9 @@ export default function FormsScreen() {
       return;
     }
 
+    stopRecRef.current?.();
+    stopSpeaking();
+
     const question = isSpelling
       ? state.language === 'hi-IN'
         ? `${field.label['hi-IN']} के अक्षर एक-एक करके बोलें`
@@ -142,55 +147,79 @@ export default function FormsScreen() {
       : field.voice_question[state.language];
 
     dispatch({ type: 'SET_SAATHI_MESSAGE', message: question });
-    speakText({
-      text: question,
-      language: state.language,
-      muted: state.muted,
-      voiceName: state.voiceName,
-      preset: state.voicePreset
-    });
 
     if (!speechSupported || state.micUnavailable) {
+      speakText({
+        text: question,
+        language: state.language,
+        muted: state.muted,
+        voiceName: state.voiceName,
+        preset: state.voicePreset,
+        voicePack: state.voicePack
+      });
       setTypingFieldId(field.id);
       setDraftVal(String(state.profile[field.shared_key] || ''));
       return;
     }
 
-    setListeningFieldId(field.id);
-    let captured = '';
-
-    stopRecRef.current = startTapRecognition({
-      language: state.language,
-      onStateChange: (orbState) => dispatch({ type: 'SET_ORB_STATE', orbState }),
-      onInterim: (txt) => {
-        captured = txt;
-      },
-      onFinal: (txt) => {
-        captured = txt;
-      },
-      onError: () => {
-        setListeningFieldId(null);
-        setTypingFieldId(field.id);
-        setFieldError(t(UI_STRINGS.couldNotHear, state.language));
-      },
-      onEnd: () => {
-        setListeningFieldId(null);
-        if (!captured.trim()) return;
-        if (isSpelling) {
-          const spelled = parseSpelledLetters(captured);
-          if (spelled) commitFieldValue(field, spelled);
-          setSpellModeFieldId(null);
-          return;
-        }
-        const parsed = parseFormFieldValue(field, captured);
-        if (parsed.value !== null) {
-          commitFieldValue(field, parsed.value);
-        } else {
-          setFieldError(parsed.error || t(UI_STRINGS.couldNotHear, state.language));
-          setTypingFieldId(field.id);
-          setDraftVal(captured);
-        }
+    // Start microphone recognition only AFTER Saathi finishes speaking the question
+    // so the mic never records Saathi's own prompt ("full name one by one...").
+    let recognitionStarted = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    const beginListening = () => {
+      if (recognitionStarted) return;
+      recognitionStarted = true;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
       }
+      setListeningFieldId(field.id);
+      let captured = '';
+
+      stopRecRef.current = startTapRecognition({
+        language: state.language,
+        onStateChange: (orbState) => dispatch({ type: 'SET_ORB_STATE', orbState }),
+        onInterim: (txt) => {
+          captured = txt;
+        },
+        onFinal: (txt) => {
+          captured = txt;
+        },
+        onError: () => {
+          setListeningFieldId(null);
+          setTypingFieldId(field.id);
+          setFieldError(t(UI_STRINGS.couldNotHear, state.language));
+        },
+        onEnd: () => {
+          setListeningFieldId(null);
+          if (!captured.trim()) return;
+          if (isSpelling) {
+            const spelled = parseSpelledLetters(captured);
+            if (spelled) commitFieldValue(field, spelled);
+            setSpellModeFieldId(null);
+            return;
+          }
+          const parsed = parseFormFieldValue(field, captured);
+          if (parsed.value !== null) {
+            commitFieldValue(field, parsed.value);
+          } else {
+            setFieldError(parsed.error || t(UI_STRINGS.couldNotHear, state.language));
+            setTypingFieldId(field.id);
+            setDraftVal(captured);
+          }
+        }
+      });
+    };
+
+    fallbackTimer = setTimeout(beginListening, 4500);
+    speakText({
+      text: question,
+      language: state.language,
+      muted: state.muted,
+      voiceName: state.voiceName,
+      preset: state.voicePreset,
+      voicePack: state.voicePack,
+      onEnd: beginListening
     });
   }
 
@@ -612,7 +641,7 @@ export default function FormsScreen() {
                               field.sensitive ? '' : String(state.profile[field.shared_key] || '')
                             );
                           }}
-                          className="min-h-[40px] rounded-xl bg-[var(--surface-soft)] px-3 py-1.5 text-sm font-bold inline-flex items-center gap-1"
+                          className="min-h-[40px] rounded-xl bg-[var(--surface-soft)] px-3 py-1.5 text-sm font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
                         >
                           <Keyboard className="w-4 h-4" aria-hidden="true" />
                           <span>{t(UI_STRINGS.typeInstead, state.language)}</span>
