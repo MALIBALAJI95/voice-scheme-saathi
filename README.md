@@ -3,6 +3,7 @@
 > **Live App (HTTPS):** **[https://malibalaji95.github.io/voice-scheme-saathi/](https://malibalaji95.github.io/voice-scheme-saathi/)**
 > *(Installable offline-first PWA · Zero API keys required · Docker-ready on port `8080`)*
 
+## cerficate of the hackathon - https://drive.google.com/file/d/1za40Jzqejwak2qmoylrna8-VCu5xmnIm/view?usp=sharing
 **Build for Bharat × Wispr Flow Hackathon — Theme: Public Infrastructure & Civic Services**
 
 - **Problem:** Eligible citizens in India (widows, elderly people, small farmers) lose welfare benefits because applications are rejected over paperwork: mismatched names, missing documents, and dense portals that require reading and typing.
